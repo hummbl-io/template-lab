@@ -1,0 +1,27 @@
+name: Template CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['rounds/**', 'grown/**', '.github/workflows/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-templates:
+    runs-on: [self-hosted, X64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate template structure
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rounds = Get-ChildItem rounds -Directory -ErrorAction SilentlyContinue
+          foreach ($r in $rounds) {
+            $spec = Join-Path $r.FullName 'spec.yaml'
+            if (-not (Test-Path $spec)) {
+              Write-Error "Round $($r.Name) missing spec.yaml"
+              exit 1
+            }
+          }
+          Write-Host "All rounds validated"
