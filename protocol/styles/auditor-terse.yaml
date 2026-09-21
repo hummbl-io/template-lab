@@ -1,0 +1,31 @@
+id: auditor-terse
+title: Rubric voice, short sentences
+group: B
+kind: style
+status: tested
+register: auditor
+density: high
+audience: auditor
+constraints:
+  - Sentences of at most 20 words.
+  - Each claim names its evidence slot in the same sentence.
+  - Use rubric terms (gate, score, residual) instead of coaching language.
+forbids:
+  - let's
+  - simply
+  - it is worth noting
+  - going forward
+hard_gates:
+  - no forbidden phrase appears
+  - every sentence contains an evidence slot or a gate name
+  - no sentence exceeds 20 words
+compatible_with:
+  - family-run
+  - lattice
+  - cognition
+  - axis
+  - evaluation
+prune_if:
+  - style forces claims the template did not output
+grow_if:
+  - an auditor can score the run without rewriting it

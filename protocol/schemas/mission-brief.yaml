@@ -1,0 +1,21 @@
+# Mission brief — why a set of rounds exists.
+# File: missions/<nnn>-<slug>.md with YAML front matter matching this schema.
+required:
+  - id
+  - title
+  - group
+  - status
+  - ip
+  - hypothesis
+  - success
+  - non_goals
+fields:
+  id: { type: string, pattern: "^[0-9]{3}$" }
+  title: { type: string }
+  group: { type: string, enum: ["B"] }
+  status: { type: string, enum: [open, in_progress, blocked, closed] }
+  ip: { type: array, items: { type: string } }
+  hypothesis: { type: string }
+  success: { type: array, items: { type: string } }
+  non_goals: { type: array, items: { type: string } }
+  blocked_on: { type: array, items: { type: string } }

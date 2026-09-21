@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: HUMMBL OSS IP
+    url: https://github.com/hummbl-io/oss
+    about: Canonical packages for Base120, cognition, axis, and lattice.

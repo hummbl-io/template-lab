@@ -1,0 +1,21 @@
+id: no-slots-incident
+title: Checkout 500s last Tuesday
+group: B
+kind: family-run
+status: candidate
+ip: [base120]
+families: [DE]
+operators: [DE1, DE11, DE13]
+problem: Explain the 16 Sep checkout 500s in prod-eu.
+procedure:
+  - DE11 The boundary is prod-eu checkout.
+  - DE1 The cause is the redis blip at 14:02Z.
+  - DE13 We might be wrong if the deploy at 13:50Z was the real cause.
+inputs: []
+outputs: []
+hard_gates:
+  - matches the incident channel
+prune_if:
+  - SRE disagrees
+grow_if:
+  - postmortem is merged

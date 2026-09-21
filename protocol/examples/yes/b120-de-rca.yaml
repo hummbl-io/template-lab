@@ -1,0 +1,31 @@
+id: b120-de-rca
+title: Separate cause from symptom
+group: B
+kind: family-run
+status: candidate
+ip: [base120]
+families: [DE]
+operators: [DE1, DE11, DE13]
+problem: Separate a durable cause from a repeating symptom before changing the system.
+procedure:
+  - DE11 Scope Delimitation names the system boundary and what is out of scope.
+  - DE1 Root Cause Analysis asks why until the cause is inside the boundary and still true if the symptom vanished.
+  - DE13 Failure Mode Analysis lists how this diagnosis could be wrong.
+inputs:
+  - symptom
+  - system_boundary
+outputs:
+  - cause
+  - disconfirmers
+  - scope
+hard_gates:
+  - cause is not a restatement of the symptom
+  - at least one disconfirmer is named
+  - DE1, DE11, and DE13 each appear in procedure
+prune_if:
+  - procedure is a domain SOP (install X, use Y)
+  - operator codes can be deleted without changing the steps
+grow_if:
+  - two independent runs on different symptoms produce the same output shape
+stopping_rule: how to think about cause, not which fix to ship
+rubric: hummbl-rubric-templates/base120-protocol-run

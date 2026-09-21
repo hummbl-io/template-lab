@@ -1,0 +1,15 @@
+# Pair record — one run of template × style. Not a template.
+required:
+  - template
+  - style
+  - template_ref
+  - style_ref
+fields:
+  template: { type: string }
+  style: { type: string }
+  template_ref: { type: string, description: Path to the template YAML }
+  style_ref: { type: string, description: Path to the style YAML }
+  notes: { type: string }
+invariants:
+  - Style does not modify template.procedure or template.hard_gates
+  - template.kind is in style.compatible_with

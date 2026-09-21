@@ -1,0 +1,178 @@
+round: 000-protocol-bootstrap
+group: B
+status: running
+mission: missions/001-group-b-template-coverage.md
+ip:
+  - base120
+  - basen
+  - hummbl-cognition
+  - hummbl-axis
+  - hummbl-lattice
+  - hummbl-rubric-templates
+hypothesis: >
+  Before generating reasoning templates, the lab needs a local protocol
+  (schemas, round spec, GitHub forms) because template-lab-meta is missing
+  and CI only checked for an empty spec.yaml filename.
+candidates:
+  - id: round-spec
+    kind: protocol
+    status: tested
+    ip: []
+    notes: protocol/schemas/round-spec.yaml
+  - id: candidate-template
+    kind: protocol
+    status: tested
+    ip: []
+    notes: protocol/schemas/candidate-template.yaml
+  - id: prune-report
+    kind: protocol
+    status: tested
+    ip: []
+    notes: protocol/schemas/prune-report.yaml
+  - id: grow-receipt
+    kind: protocol
+    status: tested
+    ip: []
+    notes: protocol/schemas/grow-receipt.yaml
+  - id: mission-brief
+    kind: protocol
+    status: tested
+    ip: []
+    notes: protocol/schemas/mission-brief.yaml
+  - id: template-definition
+    kind: protocol
+    status: tested
+    ip: []
+    notes: protocol/WHAT-IS-A-TEMPLATE.md
+  - id: style-axis
+    kind: protocol
+    status: tested
+    ip: []
+    notes: protocol/STYLE-GUIDES.md
+  - id: github-pr
+    kind: repo
+    status: tested
+    ip: []
+    notes: .github/PULL_REQUEST_TEMPLATE.md
+  - id: github-issue-candidate
+    kind: repo
+    status: tested
+    ip: []
+    notes: .github/ISSUE_TEMPLATE/new-template.yml
+  - id: github-issue-prune
+    kind: repo
+    status: tested
+    ip: []
+    notes: .github/ISSUE_TEMPLATE/prune-template.yml
+  - id: b120-p-frame
+    kind: family-run
+    status: planned
+    ip: [base120]
+  - id: b120-in-premortem
+    kind: family-run
+    status: planned
+    ip: [base120]
+  - id: b120-co-compose
+    kind: family-run
+    status: planned
+    ip: [base120]
+  - id: b120-de-rca
+    kind: family-run
+    status: planned
+    ip: [base120]
+  - id: b120-re-loop
+    kind: family-run
+    status: planned
+    ip: [base120]
+  - id: b120-sy-leverage
+    kind: family-run
+    status: planned
+    ip: [base120]
+  - id: basen-lattice-seed
+    kind: lattice
+    status: planned
+    ip: [basen, hummbl-lattice]
+  - id: basen-composition-matrix
+    kind: lattice
+    status: planned
+    ip: [hummbl-lattice]
+  - id: basen-stopping-rule
+    kind: lattice
+    status: planned
+    ip: [hummbl-lattice]
+  - id: basen-severe-tests
+    kind: lattice
+    status: planned
+    ip: [hummbl-lattice]
+  - id: clp-ledger-entry
+    kind: cognition
+    status: planned
+    ip: [hummbl-cognition]
+  - id: clp-contest
+    kind: cognition
+    status: planned
+    ip: [hummbl-cognition]
+  - id: cognition-advisor-run
+    kind: cognition
+    status: planned
+    ip: [hummbl-cognition, base120]
+  - id: cognition-boot-intent
+    kind: cognition
+    status: planned
+    ip: [hummbl-cognition]
+  - id: axis-contradiction
+    kind: axis
+    status: planned
+    ip: [hummbl-axis]
+  - id: axis-atlas-scan
+    kind: axis
+    status: planned
+    ip: [hummbl-axis]
+  - id: axis-ladder
+    kind: axis
+    status: planned
+    ip: [hummbl-axis]
+  - id: axis-exit
+    kind: axis
+    status: planned
+    ip: [hummbl-axis]
+  - id: eval-protocol-run
+    kind: evaluation
+    status: planned
+    ip: [hummbl-rubric-templates, base120]
+  - id: eval-lattice-ratification
+    kind: evaluation
+    status: planned
+    ip: [hummbl-lattice]
+  - id: tuple-native
+    kind: style
+    status: tested
+    ip: []
+    notes: protocol/styles/tuple-native.yaml
+  - id: auditor-terse
+    kind: style
+    status: tested
+    ip: []
+    notes: protocol/styles/auditor-terse.yaml
+  - id: operator-trace
+    kind: style
+    status: tested
+    ip: []
+    notes: protocol/styles/operator-trace.yaml
+  - id: ledger-row
+    kind: style
+    status: tested
+    ip: []
+    notes: protocol/styles/ledger-row.yaml
+prune_if:
+  - spec.yaml missing required keys from protocol/schemas/round-spec.yaml
+  - candidate id is not kebab-case
+  - protocol schemas are unused by CI
+grow_if:
+  - every rounds/*/spec.yaml parses and includes required keys
+  - catalog lists family, lattice, cognition, axis, and evaluation coverage
+  - GitHub PR and issue templates exist for candidate and prune workflows
+out_of_scope:
+  - Authoring family-run / lattice / cognition / axis bodies (Round 1)
+  - Creating hummbl-io/template-lab-meta
+  - NIST AI RMF or fleet-coordination rubrics

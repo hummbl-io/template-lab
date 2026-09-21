@@ -1,0 +1,16 @@
+id: vibes-only
+title: Write beautifully
+group: B
+kind: style
+status: candidate
+register: auditor
+density: low
+audience: operator
+constraints: []
+hard_gates: []
+compatible_with:
+  - family-run
+prune_if:
+  - none
+grow_if:
+  - it sings

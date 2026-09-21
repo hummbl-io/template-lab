@@ -1,0 +1,22 @@
+id: prompt-dump
+title: Be careful and think hard
+group: B
+kind: family-run
+status: candidate
+ip: []
+families: [DE]
+operators: []
+problem: Write a careful analysis.
+procedure:
+  - Think step by step.
+  - Be thorough.
+inputs:
+  - anything
+outputs:
+  - essay
+hard_gates:
+  - looks complete
+prune_if:
+  - user dislikes it
+grow_if:
+  - user likes it

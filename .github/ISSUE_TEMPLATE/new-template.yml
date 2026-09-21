@@ -1,0 +1,61 @@
+name: New template candidate
+description: Propose a Group B reasoning template for a later round.
+title: "[candidate] "
+labels: []
+body:
+  - type: input
+    id: template_id
+    attributes:
+      label: Template id
+      description: Kebab-case id, e.g. b120-de-rca
+      placeholder: b120-de-rca
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - family-run
+        - lattice
+        - cognition
+        - axis
+        - evaluation
+        - protocol
+        - repo
+    validations:
+      required: true
+  - type: input
+    id: ip
+    attributes:
+      label: IP
+      description: Comma-separated Group B packages this binds to
+      placeholder: base120, hummbl-cognition
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Cognitive job
+      description: What transformation this template performs (how to think, not what to do).
+    validations:
+      required: true
+  - type: textarea
+    id: operators
+    attributes:
+      label: Named operators or primitives
+      description: Base120 codes, CLP fields, Axis rungs, or lattice checks.
+    validations:
+      required: true
+  - type: textarea
+    id: grow_if
+    attributes:
+      label: Grow if
+    validations:
+      required: true
+  - type: textarea
+    id: prune_if
+    attributes:
+      label: Prune if
+    validations:
+      required: true

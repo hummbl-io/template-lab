@@ -1,0 +1,27 @@
+# Machine-checkable subset of protocol/WHAT-IS-A-TEMPLATE.md
+# Human rules T2, T4, T7, N3, N8 are not encoded here.
+version: 1
+reasoning_kinds: [family-run, lattice, cognition, axis, evaluation]
+lab_kinds: [protocol, repo]
+required_fields:
+  - id
+  - title
+  - group
+  - kind
+  - status
+  - ip
+  - problem
+  - procedure
+  - inputs
+  - outputs
+  - hard_gates
+  - prune_if
+  - grow_if
+rules:
+  T1: { check: ip_nonempty_and_family_operators_cited }
+  T3: { check: inputs_and_outputs_nonempty }
+  T5: { check: hard_gates_nonempty }
+  T6: { check: prune_if_and_grow_if_nonempty }
+  T8: { check: family_run_two_to_five_operators_procedure_ge_2 }
+  T_lattice: { check: stopping_rule_present }
+  T_eval: { check: rubric_present }

@@ -1,0 +1,18 @@
+# Prune report — why a candidate failed. File: pruned/<id>.yaml
+required:
+  - id
+  - source_round
+  - status
+  - failed_gates
+  - analysis
+  - reuse
+fields:
+  id: { type: string }
+  source_round: { type: string }
+  status: { type: string, enum: [pruned] }
+  failed_gates: { type: array, items: { type: string } }
+  analysis: { type: string }
+  reuse:
+    type: string
+    description: What a later round should try instead.
+  evidence: { type: array, items: { type: string } }

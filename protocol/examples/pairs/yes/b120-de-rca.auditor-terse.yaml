@@ -1,0 +1,5 @@
+template: b120-de-rca
+style: auditor-terse
+template_ref: protocol/examples/yes/b120-de-rca.yaml
+style_ref: protocol/styles/auditor-terse.yaml
+notes: Same gates and operators. Style only changes how outputs are written.

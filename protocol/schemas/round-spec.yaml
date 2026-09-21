@@ -1,0 +1,72 @@
+# Round spec — CI requires every rounds/<id>/ directory to contain spec.yaml.
+# Validate with tools/validate_rounds.ps1.
+required:
+  - round
+  - group
+  - status
+  - mission
+  - ip
+  - hypothesis
+  - candidates
+  - prune_if
+  - grow_if
+fields:
+  round:
+    type: string
+    pattern: "^[0-9]{3}-[a-z0-9-]+$"
+    description: Directory name under rounds/
+  group:
+    type: string
+    enum: ["B"]
+  status:
+    type: string
+    enum: [planned, running, tested, closed]
+  mission:
+    type: string
+    description: Path to the mission brief, e.g. missions/001-group-b-template-coverage.md
+  ip:
+    type: array
+    items:
+      type: string
+      enum:
+        - base120
+        - basen
+        - hummbl-cognition
+        - hummbl-axis
+        - hummbl-lattice
+        - hummbl-rubric-templates
+  hypothesis:
+    type: string
+  candidates:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      required: [id, kind, status]
+      properties:
+        id: { type: string, pattern: "^[a-z0-9-]+$" }
+        kind:
+          type: string
+          enum:
+            - protocol
+            - family-run
+            - lattice
+            - cognition
+            - axis
+            - evaluation
+            - repo
+            - style
+        status:
+          type: string
+          enum: [planned, candidate, tested, pruned, grown]
+        ip: { type: array, items: { type: string } }
+        notes: { type: string }
+  prune_if:
+    type: array
+    items: { type: string }
+  grow_if:
+    type: array
+    items: { type: string }
+  out_of_scope:
+    type: array
+    items: { type: string }

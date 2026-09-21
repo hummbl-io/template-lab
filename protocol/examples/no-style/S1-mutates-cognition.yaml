@@ -1,0 +1,23 @@
+id: style-that-thinks
+title: Premortem but nicer
+group: B
+kind: style
+status: candidate
+register: auditor
+density: medium
+audience: operator
+operators: [IN2, IN12, IN18]
+procedure:
+  - IN2 list how it already failed
+problem: Invert how this already failed.
+constraints:
+  - be vivid
+  - be kind
+hard_gates:
+  - sounds like a premortem
+compatible_with:
+  - family-run
+prune_if:
+  - not vivid
+grow_if:
+  - vivid

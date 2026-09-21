@@ -1,0 +1,36 @@
+name: Prune a template
+description: Request moving a candidate to pruned/ with failure analysis.
+title: "[prune] "
+labels: []
+body:
+  - type: input
+    id: template_id
+    attributes:
+      label: Template id
+    validations:
+      required: true
+  - type: input
+    id: source_round
+    attributes:
+      label: Source round
+      placeholder: 001-family-runs
+    validations:
+      required: true
+  - type: textarea
+    id: failed_gates
+    attributes:
+      label: Failed hard gates
+    validations:
+      required: true
+  - type: textarea
+    id: analysis
+    attributes:
+      label: Failure analysis
+    validations:
+      required: true
+  - type: textarea
+    id: reuse
+    attributes:
+      label: What a later round should try instead
+    validations:
+      required: true

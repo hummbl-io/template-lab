@@ -1,0 +1,27 @@
+id: operator-trace
+title: Cite the primitive on every move
+group: B
+kind: style
+status: tested
+register: trace
+density: medium
+audience: operator
+constraints:
+  - Prefix each procedure-derived output with the primitive that produced it.
+  - Keep the template's operator set. Do not introduce new codes.
+  - If a sentence has no primitive, it is preamble and must be dropped.
+forbids:
+  - unnamed "analysis" sections
+  - new Base120 codes not in the template
+hard_gates:
+  - every output block starts with a primitive cited by the template
+  - no primitive appears that is absent from the template
+compatible_with:
+  - family-run
+  - cognition
+  - axis
+  - evaluation
+prune_if:
+  - citations are decorative and can be deleted without changing content
+grow_if:
+  - deleting the citations makes the output illegal under this style

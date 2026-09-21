@@ -1,0 +1,23 @@
+id: theater-premortem
+title: Premortem theater
+group: B
+kind: family-run
+status: candidate
+ip: [base120]
+families: [IN]
+operators: [IN2, IN12, IN18]
+problem: Invert how this already failed.
+procedure:
+  - List risks in a bullet list.
+  - Add a severity column.
+  - Schedule a meeting.
+inputs:
+  - plan
+outputs:
+  - risk_table
+hard_gates:
+  - table has three columns
+prune_if:
+  - table is empty
+grow_if:
+  - table is pretty

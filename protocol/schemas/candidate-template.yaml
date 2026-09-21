@@ -1,0 +1,68 @@
+# Candidate template — one reusable reasoning artifact.
+# File: rounds/<round>/templates/<id>.yaml
+required:
+  - id
+  - title
+  - group
+  - kind
+  - status
+  - ip
+  - problem
+  - procedure
+  - inputs
+  - outputs
+  - hard_gates
+  - prune_if
+  - grow_if
+fields:
+  id: { type: string, pattern: "^[a-z0-9-]+$" }
+  title: { type: string }
+  group: { type: string, enum: ["B"] }
+  kind:
+    type: string
+    enum: [protocol, family-run, lattice, cognition, axis, evaluation, repo]
+  status:
+    type: string
+    enum: [planned, candidate, tested, pruned, grown]
+  ip:
+    type: array
+    items: { type: string }
+  families:
+    type: array
+    items: { type: string, enum: [P, IN, CO, DE, RE, SY] }
+  operators:
+    type: array
+    items: { type: string, pattern: "^(P|IN|CO|DE|RE|SY)([1-9]|1[0-9]|20)$" }
+  problem:
+    type: string
+    description: The cognitive job this template performs.
+  procedure:
+    type: array
+    items: { type: string }
+    description: Ordered reasoning steps. Each step should name an operator or IP primitive.
+  inputs:
+    type: array
+    items: { type: string }
+  outputs:
+    type: array
+    items: { type: string }
+  hard_gates:
+    type: array
+    items: { type: string }
+    description: Fatal correctness checks. Failure caps score and blocks grow.
+  prune_if:
+    type: array
+    items: { type: string }
+  grow_if:
+    type: array
+    items: { type: string }
+  stopping_rule:
+    type: string
+    description: Required for lattice. Operators must be how-to-think, not what-to-do.
+  rubric:
+    type: string
+    description: Required for evaluation. Path or package id (prefer hummbl-rubric-templates).
+definition: protocol/WHAT-IS-A-TEMPLATE.md
+notes:
+  - Lab kinds protocol and repo are not reasoning templates and must not enter grown/.
+  - Family-run operators must be 2-5 codes, each cited in procedure.

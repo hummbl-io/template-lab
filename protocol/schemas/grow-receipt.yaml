@@ -1,0 +1,21 @@
+# Grow receipt — promotion into grown/. File: grown/<id>/RECEIPT.yaml
+required:
+  - id
+  - source_round
+  - status
+  - passed_gates
+  - evidence
+  - canonical_path
+fields:
+  id: { type: string }
+  source_round: { type: string }
+  status: { type: string, enum: [grown] }
+  passed_gates: { type: array, items: { type: string } }
+  evidence: { type: array, items: { type: string } }
+  canonical_path:
+    type: string
+    description: Path under grown/<id>/
+  rubric_score:
+    type: number
+    minimum: 0
+    maximum: 100

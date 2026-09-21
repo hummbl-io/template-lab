@@ -1,0 +1,5 @@
+template: b120-de-rca
+style: ledger-row
+template_ref: protocol/examples/yes/b120-de-rca.yaml
+style_ref: protocol/styles/ledger-row.yaml
+notes: Invalid because family-run is not in ledger-row.compatible_with.

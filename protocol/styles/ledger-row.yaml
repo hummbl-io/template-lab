@@ -1,0 +1,27 @@
+id: ledger-row
+title: One CLP or Axis-shaped row
+group: B
+kind: style
+status: tested
+register: ledger
+density: high
+audience: ledger
+constraints:
+  - Collapse the run to one append-only row.
+  - Required row keys: id, kind, template, style, inputs_hash, outputs, previous_hash or contradiction_id.
+  - valid_time is UTC ISO-8601 when the fact occurred, not when it was written.
+forbids:
+  - multi-section memos
+  - rewriting prior rows
+hard_gates:
+  - exactly one row
+  - row includes template and style ids
+  - row is append-only shaped (id plus previous_hash or contradiction_id)
+compatible_with:
+  - cognition
+  - axis
+  - evaluation
+prune_if:
+  - row cannot be hashed
+grow_if:
+  - the row validates against CLP v1.1 or Axis contradiction fields

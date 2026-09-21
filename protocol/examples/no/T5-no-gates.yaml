@@ -1,0 +1,22 @@
+id: ungated-prose
+title: A nice way to reframe
+group: B
+kind: family-run
+status: candidate
+ip: [base120]
+families: [P]
+operators: [P1, P6, P15]
+problem: Frame the problem before acting.
+procedure:
+  - P1 First Principles Framing strips borrowed requirements.
+  - P6 Point-of-View Anchoring names whose frame is in force.
+  - P15 Assumption Surfacing lists assumptions that would change the frame.
+inputs:
+  - claimed_problem
+outputs:
+  - restated_problem
+hard_gates: []
+prune_if:
+  - none, always useful
+grow_if:
+  - ship it

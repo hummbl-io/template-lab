@@ -1,0 +1,21 @@
+id: p1-clone
+title: First Principles
+group: B
+kind: family-run
+status: candidate
+ip: [base120]
+families: [P]
+operators: [P1]
+problem: Reason from first principles.
+procedure:
+  - P1 First Principles Framing. Reason from first principles.
+inputs:
+  - topic
+outputs:
+  - first_principles_take
+hard_gates:
+  - mentions first principles
+prune_if:
+  - not first principles enough
+grow_if:
+  - sounds like P1

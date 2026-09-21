@@ -1,0 +1,29 @@
+id: tuple-native
+title: Fielded tuple output
+group: B
+kind: style
+status: tested
+register: tuple
+density: high
+audience: ledger
+constraints:
+  - Render outputs as a YAML or JSONL tuple with named fields only.
+  - Every output slot from the template becomes a field. No extra prose keys.
+forbids:
+  - paragraphs
+  - metaphor
+  - hedging without a field named residual_uncertainty
+hard_gates:
+  - output parses as YAML or JSONL
+  - every template output slot is a key
+  - no key exists that is not a template output or a declared evidence field
+compatible_with:
+  - family-run
+  - lattice
+  - cognition
+  - axis
+  - evaluation
+prune_if:
+  - output needs a narrative paragraph to be usable
+grow_if:
+  - two different templates pair without adding style-specific fields
